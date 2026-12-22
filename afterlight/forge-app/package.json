@@ -1,0 +1,26 @@
+{
+  "name": "afterlight-forge-app",
+  "version": "1.2.50-next.1",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "typescript": "5.9.3",
+    "@types/node": "^22.0.0"
+  },
+  "dependencies": {
+    "@forge/resolver": "2.0.2",
+    "@forge/api": "8.6.1",
+    "@forge/kvs": "2.1.5"
+  },
+  "description": "AFTERLIGHT Forge app (Jira global page + issue panel, Custom UI). SYNTHETIC demo data.",
+  "scripts": {
+    "vendor": "sh scripts/vendor-engine.sh",
+    "build:ui": "cd ../ui && AFTERLIGHT_UI_OUT=../forge-app/static/afterlight npm run build",
+    "build": "npm run vendor && npm run build:ui && npm run typecheck",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "rm -rf build-test && tsc -p tsconfig.test.json && node scripts/fix-esm-imports.mjs && cp -R src/vendor build-test/ && printf '{\"type\":\"module\"}' > build-test/package.json && node --test test/*.test.mjs"
+  }
+}

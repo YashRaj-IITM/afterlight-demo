@@ -1,0 +1,148 @@
+modules:
+  jira:globalPage:
+    - key: afterlight-workspace
+      resource: main
+      resolver:
+        function: resolver
+      title: AFTERLIGHT
+  jira:issuePanel:
+    - key: afterlight-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      viewportSize: large
+      title: AFTERLIGHT exposure check
+      icon: https://developer.atlassian.com/platform/forge/images/issue-panel-icon.svg
+  rovo:agent:
+    - key: afterlight-conservation-planner
+      # Platform limit: name <= 30 characters. Approved by Central Command: "AFTERLIGHT Planner".
+      name: AFTERLIGHT Planner
+      description: >-
+        Read-only decision support that explains how a Jira due-date change affects exhibition
+        light-exposure allowances, using AFTERLIGHT's deterministic engine. It makes no decisions.
+      prompt: resource:afterlight-agent;prompt.txt
+      conversationStarters:
+        - Analyze the current exhibition change
+        - What does this work item's due date do to the exhibition plan?
+        - What if we keep the original artwork for the whole run?
+        - Why does the recommended recovery rank first?
+      actions:
+        - analyze-exhibition-change
+        - simulate-exhibition-plan
+        - explain-recovery-choice
+  action:
+    - key: analyze-exhibition-change
+      name: Analyze exhibition change
+      function: rovo-analyze
+      actionVerb: GET
+      description: >-
+        Runs AFTERLIGHT's deterministic engine on the exhibition change: conflicts, missing
+        evidence, lux-hour totals by artwork, search counts and the recommended recovery strategy. Reads Jira
+        as the current user. Writes nothing.
+      inputs:
+        issueKey:
+          title: Jira work item key
+          type: string
+          required: false
+          description: >-
+            Optional work item key such as KAN-1 whose due date is the last display day. Omit it to
+            use the work item linked in AFTERLIGHT.
+    - key: simulate-exhibition-plan
+      name: Simulate exhibition plan
+      function: rovo-simulate
+      actionVerb: GET
+      description: >-
+        Hypothetical what-if (run length, lux, daily hours, keep original artwork): artwork total vs
+        allowance, longest run and highest lux limits, and the verified full exhibition check. Reads
+        Jira as the user. Writes nothing; no proposal.
+      inputs:
+        issueKey:
+          title: Jira work item key
+          type: string
+          required: false
+          description: >-
+            Optional work item key such as KAN-1 whose due date is the evidence. Omit it to use the
+            work item linked in AFTERLIGHT.
+        days:
+          title: Run length in days
+          type: integer
+          required: false
+          description: Hypothetical run length in days. Omit to use the run the evidence asks for.
+        lux:
+          title: Illumination in lux
+          type: number
+          required: false
+          description: Hypothetical lighting level in lux. Omit to keep the current level.
+        hoursPerDay:
+          title: Daily display hours
+          type: number
+          required: false
+          description: Hypothetical display hours per day. Omit to use the exhibition's configured hours.
+        keepOriginal:
+          title: Keep the original artwork
+          type: boolean
+          required: false
+          description: True to keep the original artwork on display. Defaults to true unless another artwork is named.
+        artwork:
+          title: Artwork to display instead
+          type: string
+          required: false
+          description: Name or record id of an eligible artwork to display instead of the original, such as Coastal Fog.
+        lastDisplayDate:
+          title: Last display day
+          type: string
+          required: false
+          description: Hypothetical last display day as YYYY-MM-DD, instead of days. Give days or this date, not both.
+        role:
+          title: Exhibition role
+          type: string
+          required: false
+          description: Optional role to simulate, such as Feature watercolour or Supporting drawing. Usually inferred.
+    - key: explain-recovery-choice
+      name: Explain recovery choice
+      function: rovo-explain
+      actionVerb: GET
+      description: >-
+        Explains the recovery recommendation from the engine's result: why one strategy ranks above
+        another, which commitments are protected, and why rejected plans fail. Reads Jira as the
+        user. Writes nothing.
+      inputs:
+        issueKey:
+          title: Jira work item key
+          type: string
+          required: false
+          description: Optional work item key such as KAN-1. Omit it to use the work item linked in AFTERLIGHT.
+        topic:
+          title: Topic
+          type: string
+          required: false
+          description: One of ranking, commitments, rejected, limits or all (default all). limits contrasts an artwork's light-budget ceiling with verified exhibition feasibility.
+        strategy:
+          title: Strategy to compare
+          type: string
+          required: false
+          description: Optional strategy to compare with the recommendation, such as rotation, reduced illumination, shorter exhibition or substitution.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: rovo-analyze
+      handler: action.analyzeExhibitionChangeAction
+    - key: rovo-simulate
+      handler: action.simulateExhibitionPlanAction
+    - key: rovo-explain
+      handler: action.explainRecoveryChoiceAction
+resources:
+  - key: main
+    path: static/afterlight
+  - key: afterlight-agent
+    path: rovo/agent
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/4d31c5f5-faca-487f-aba6-a654c8e862ff

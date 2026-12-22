@@ -1,0 +1,96 @@
+{
+  "format": "afterlight.scenario",
+  "version": 1,
+  "synthetic": true,
+  "label": "SYNTHETIC demo: six objects, three exhibitions. All names, ids and numbers are invented; policies are placeholders pending domain research.",
+  "asOf": "2027-01-15",
+  "accountingPeriod": { "id": "AP-SYN-2019-2029", "label": "SYNTHETIC accounting period 2019-01-01 to 2029-12-31 (allowances are budgets for this period only)", "start": "2019-01-01", "endInclusive": "2029-12-31" },
+  "policies": [
+    {
+      "id": "POL-SYN-PAPER",
+      "label": "SYNTHETIC works-on-paper allowance (placeholder values)",
+      "allowanceLuxHours": 120000,
+      "minLux": 30,
+      "maxLux": 50,
+      "maxContinuousDays": 90,
+      "provenance": "synthetic"
+    }
+  ],
+  "objects": [
+    { "id": "OBJ-SYN-01", "title": "Synthetic watercolour 1 (feature)", "policyId": "POL-SYN-PAPER", "exposureHistoryComplete": true },
+    { "id": "OBJ-SYN-02", "title": "Synthetic watercolour 2", "policyId": "POL-SYN-PAPER", "exposureHistoryComplete": true },
+    { "id": "OBJ-SYN-03", "title": "Synthetic watercolour 3", "policyId": "POL-SYN-PAPER", "exposureHistoryComplete": true },
+    { "id": "OBJ-SYN-04", "title": "Synthetic drawing 1", "policyId": "POL-SYN-PAPER", "exposureHistoryComplete": true },
+    { "id": "OBJ-SYN-05", "title": "Synthetic drawing 2 (loan-restricted)", "policyId": "POL-SYN-PAPER", "exposureHistoryComplete": true },
+    { "id": "OBJ-SYN-06", "title": "Synthetic drawing 3 (incomplete history)", "policyId": "POL-SYN-PAPER", "exposureHistoryComplete": false }
+  ],
+  "historicalExposure": [
+    { "id": "HIS-SYN-01a", "objectId": "OBJ-SYN-01", "start": "2024-02-01", "quality": "measured", "lux": 50, "hoursPerDay": 8, "days": 150 },
+    { "id": "HIS-SYN-01b", "objectId": "OBJ-SYN-01", "start": "2025-06-01", "quality": "measured", "luxHours": 30000 },
+    { "id": "HIS-SYN-02a", "objectId": "OBJ-SYN-02", "start": "2023-05-01", "quality": "measured", "luxHours": 20000 },
+    { "id": "HIS-SYN-03a", "objectId": "OBJ-SYN-03", "start": "2022-09-01", "quality": "measured", "luxHours": 10000 },
+    { "id": "HIS-SYN-04a", "objectId": "OBJ-SYN-04", "start": "2024-10-01", "quality": "measured", "luxHours": 40000 },
+    { "id": "HIS-SYN-05a", "objectId": "OBJ-SYN-05", "start": "2021-03-01", "quality": "measured", "luxHours": 5000 },
+    { "id": "HIS-SYN-06a", "objectId": "OBJ-SYN-06", "start": "2019-01-01", "quality": "measured", "lux": 50 }
+  ],
+  "loanRestrictions": [
+    { "id": "LR-SYN-05", "objectId": "OBJ-SYN-05", "kind": "EXCLUDED_VENUE", "venueId": "VEN-SYN-MAIN", "note": "Synthetic lender condition: not for display at the main venue." }
+  ],
+  "availability": [],
+  "exhibitions": [
+    {
+      "id": "EX-SYN-A",
+      "name": "Synthetic Works on Paper",
+      "venueId": "VEN-SYN-MAIN",
+      "start": "2027-03-01",
+      "revision": 3,
+      "status": "proposed",
+      "editable": true,
+      "requestedDays": 30,
+      "hoursPerDay": 8,
+      "minDays": 30,
+      "dayStep": 15,
+      "roles": [
+        { "id": "R-FEATURE", "label": "Feature watercolour", "required": true, "eligibleObjectIds": ["OBJ-SYN-01", "OBJ-SYN-02", "OBJ-SYN-03"], "allowRotation": true, "luxOptions": [50, 35] },
+        { "id": "R-SUPPORT", "label": "Supporting drawing", "required": true, "eligibleObjectIds": ["OBJ-SYN-04", "OBJ-SYN-05", "OBJ-SYN-06"], "allowRotation": false, "luxOptions": [50, 40] }
+      ]
+    },
+    {
+      "id": "EX-SYN-B",
+      "name": "Synthetic Partner Loan",
+      "venueId": "VEN-SYN-PARTNER",
+      "start": "2027-09-01",
+      "revision": 1,
+      "status": "locked",
+      "editable": false,
+      "requestedDays": 30,
+      "hoursPerDay": 8,
+      "roles": [
+        { "id": "R-LOAN", "label": "Loaned watercolour", "required": true, "eligibleObjectIds": ["OBJ-SYN-01"], "allowRotation": false, "luxOptions": [50] }
+      ]
+    },
+    {
+      "id": "EX-SYN-C",
+      "name": "Synthetic Watercolour Survey",
+      "venueId": "VEN-SYN-MAIN",
+      "start": "2027-04-10",
+      "revision": 2,
+      "status": "approved",
+      "editable": false,
+      "requestedDays": 45,
+      "hoursPerDay": 8,
+      "roles": [
+        { "id": "R-SURVEY", "label": "Survey watercolour", "required": true, "eligibleObjectIds": ["OBJ-SYN-03"], "allowRotation": false, "luxOptions": [50] }
+      ]
+    }
+  ],
+  "reservations": [
+    { "id": "RES-SYN-A-FEAT-r1", "lineageId": "LIN-SYN-A-FEAT", "revision": 1, "objectId": "OBJ-SYN-01", "exhibitionId": "EX-SYN-A", "roleId": "R-FEATURE", "status": "proposed", "start": "2027-03-01", "days": 20, "lux": 50, "hoursPerDay": 8 },
+    { "id": "RES-SYN-A-FEAT-r2", "lineageId": "LIN-SYN-A-FEAT", "revision": 2, "objectId": "OBJ-SYN-01", "exhibitionId": "EX-SYN-A", "roleId": "R-FEATURE", "status": "proposed", "start": "2027-03-01", "days": 30, "lux": 50, "hoursPerDay": 8 },
+    { "id": "RES-SYN-A-SUP-r1", "lineageId": "LIN-SYN-A-SUP", "revision": 1, "objectId": "OBJ-SYN-04", "exhibitionId": "EX-SYN-A", "roleId": "R-SUPPORT", "status": "proposed", "start": "2027-03-01", "days": 30, "lux": 50, "hoursPerDay": 8 },
+    { "id": "RES-SYN-B-r1", "lineageId": "LIN-SYN-B", "revision": 1, "objectId": "OBJ-SYN-01", "exhibitionId": "EX-SYN-B", "roleId": "R-LOAN", "status": "locked", "start": "2027-09-01", "days": 30, "lux": 50, "hoursPerDay": 8 },
+    { "id": "RES-SYN-C-r1", "lineageId": "LIN-SYN-C", "revision": 1, "objectId": "OBJ-SYN-03", "exhibitionId": "EX-SYN-C", "roleId": "R-SURVEY", "status": "approved", "start": "2027-04-10", "days": 45, "lux": 50, "hoursPerDay": 8 }
+  ],
+  "changeRequest": { "id": "CHG-SYN-1", "exhibitionId": "EX-SYN-A", "baseRevision": 3, "requestedDays": 60, "source": "synthetic: duration extended from 30 to 60 days" },
+  "solver": { "maxNodes": 1000000, "timeLimitMs": 2000, "topK": 25, "maxRejectedSamples": 25 }
+}

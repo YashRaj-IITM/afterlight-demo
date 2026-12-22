@@ -1,0 +1,10 @@
+export * from './model.js';
+export { parseScenario, DEFAULT_LIMITS, BOUNDS } from './scenario.js';
+export { solve, searchSpaceSize, roleOptions } from './solve.js';
+export { evaluatePlan, planOf, originalDecision, baselineViolations, compareRanked, decisionId } from './plan.js';
+export { validateDecisions } from './decisions.js';
+export { referenceSolve, referenceVerifyPlan } from './reference.js';
+export { canonicalJson, digest, buildEvidence, evidenceChanges, verifyPlanForProposal, isProposalEvidence, proposalIdentity, EVIDENCE_SECTIONS } from './proposal.js';
+export type { ChangeEvidence, ProposalEvidence, PlanCheck, EvidenceSection } from './proposal.js';
+export type { ReferenceVerdict, ReferenceResult } from './reference.js';
+export type { NormalizedScenario, ParseResult } from './scenario.js';

@@ -1,0 +1,16 @@
+P0-1 negative days -60       → ALL_RESOLVED -
+P0-1 days 1 (< minDays 30)   → ALL_RESOLVED -
+P0-1 hours 0.001             → ALL_RESOLVED -
+P0-1 hours 24 (not option)   → ALL_RESOLVED -
+P0-1 duplicate role          → ALL_RESOLVED -
+P0-1 unknown role            → ALL_RESOLVED -
+P0-1 rotation same object    → ALL_RESOLVED -
+P0-1 rotation not allowed    → INDETERMINATE ALLOWANCE_UNKNOWN
+P0-1 decision on locked EX-B → REJECTED ALLOWANCE_EXCEEDED
+P0-1 unknown exhibition      → REJECTED ALLOWANCE_EXCEEDED
+P0-1 NaN lux                 → THROWS PrecisionError Value NaN has more than 3 decimal places or is not finite.
+P0-1 malformed (no array)    → THROWS TypeError d.assignments.map is not a function
+P1-1 policies.0.allowanceLuxHours =1e12 → THROWS RangeError Exposure quantity exceeds the exactly representable range.
+P1-1 historicalExposure.0.days =1e12 → THROWS RangeError Exposure quantity exceeds the exactly representable range.
+P1-1 exhibitions.0.requestedDays =1e12 → THROWS RangeError Invalid array length
+P1-3 original 02>03, plan 03>02 → changes = 0 | changedAssignments = [{"exhibitionId":"EX-SYN-A","roleId":"R-FEATURE","from":"OBJ-SYN-02>OBJ-SYN-03@50","to":"OBJ-SYN-03>OBJ-SYN-02@50"}]

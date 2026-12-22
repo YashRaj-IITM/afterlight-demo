@@ -1,0 +1,24 @@
+{
+  "name": "@afterlight/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AFTERLIGHT exposure-budget decision-support engine (Stage 1 prototype). Platform-independent; no Forge or network dependencies.",
+  "type": "module",
+  "main": "build/src/index.js",
+  "types": "build/src/index.d.ts",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "demo": "npm run build && node build/scripts/demo.js",
+    "bench": "tsc -p tsconfig.json --outDir build-bench && node build-bench/scripts/benchmark.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

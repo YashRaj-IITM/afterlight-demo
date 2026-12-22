@@ -14,4 +14,6 @@ You need to be a site admin. The included museum data and artworks are synthetic
 
 [Privacy policy](https://gist.github.com/YashRaj-IITM/53499de44a2d44ba589d25ffd4fbe167)
 
-This repository is the demo and installation page. It does not contain the source code.
+## Source code
+
+The Forge app, solver engine and UI are in the [afterlight](afterlight) folder. Judges can start with the [quickstart](afterlight/JUDGE_QUICKSTART.md).
